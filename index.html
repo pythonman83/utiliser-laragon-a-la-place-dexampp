@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tutoriel complet pour installer et utiliser Laragon - Guide pour débutants">
+    <title>Tutoriel Laragon - Guide débutant complet</title>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Particles Background */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: white;
+            font-weight: 700;
+            font-size: 2rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        /* Navigation Steps */
+        .steps-nav {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .step-button {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 0.5rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .step-button.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: white;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .step-button .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-button.active .step-number {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .step-button .step-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .step-button .step-desc {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Content Area */
+        .content-area {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            min-height: 600px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .content-header {
+            border-left: 5px solid var(--primary-color);
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .content-header h2 {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content-header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        /* Instruction Cards */
+        .instruction-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .instruction-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .instruction-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .instruction-title {
+            color: var(--dark-bg);
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .instruction-text {
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-left: 66px;
+        }
+
+        /* Alert Boxes */
+        .alert-box {
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 5px solid;
+            display: flex;
+            align-items: start;
+            animation: slideIn 0.5s ease;
+        }
+
+        .alert-box i {
+            font-size: 2rem;
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            border-color: #3b82f6;
+            color: #1e40af;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-block::before {
+            content: "💻 Code";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Screenshot Placeholder */
+        .screenshot {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            border: 3px solid #94a3b8;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screenshot::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: #64748b;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+        }
+
+        .screenshot i {
+            font-size: 5rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .screenshot p {
+            color: #475569;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            gap: 1rem;
+        }
+
+        .btn-nav {
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-prev {
+            background: #64748b;
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            margin-left: auto;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-nav:disabled:hover {
+            transform: none;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress {
+            height: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--success-color), var(--primary-color));
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: width 0.5s ease;
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Download Link */
+        .download-link {
+            background: linear-gradient(135deg, var(--success-color), #059669);
+            color: white;
+            padding: 1.5rem 2.5rem;
+            border-radius: 15px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .download-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(16, 185, 129, 0.5);
+            color: white;
+        }
+
+        .download-link i {
+            font-size: 2rem;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid var(--success-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .checklist li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .checklist i {
+            color: var(--success-color);
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .content-area {
+                padding: 1.5rem;
+            }
+
+            .instruction-text {
+                margin-left: 0;
+            }
+
+            .step-button {
+                padding: 1rem;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn-next {
+                margin-left: 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-container"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container text-center">
+            <h1><i class="bi bi-laptop"></i> Tutoriel Laragon</h1>
+            <p class="subtitle">Guide complet pour débutants - Installation et utilisation</p>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress">
+            <div class="progress-bar" id="progressBar" role="progressbar" style="width: 25%">
+                Étape 1/4
+            </div>
+        </div>
+    </div>
+
+    <!-- Steps Navigation -->
+    <div class="container">
+        <div class="steps-nav">
+            <div class="row">
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="step-button active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Installation</div>
+                        <div class="step-desc">Installer Laragon sur votre PC</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="step-button" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Configuration</div>
+                        <div class="step-desc">Mettre votre dossier PHP PDO</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="step-button" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Base de données</div>
+                        <div class="step-desc">Créer votre base de données</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="step-button" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Visualisation</div>
+                        <div class="step-desc">Voir votre site dans le navigateur</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="container">
+        <div class="content-area">
+            
+            <!-- STEP 1: Installation -->
+            <div class="step-content active" id="step-1">
+                <div class="content-header">
+                    <h2><i class="bi bi-download"></i> Étape 1 : Installation de Laragon</h2>
+                    <p>Téléchargez et installez Laragon sur votre ordinateur</p>
+                </div>
+
+                <div class="alert-box alert-info">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <div>
+                        <strong>Qu'est-ce que Laragon ?</strong><br>
+                        Laragon est un environnement de développement local qui vous permet de créer et tester des sites web PHP sur votre ordinateur avant de les mettre en ligne. Il inclut tout ce dont vous avez besoin : PHP, MySQL, Apache, et plus encore !
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">1</span>
+                        Télécharger Laragon
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Rendez-vous sur le site officiel de Laragon :</strong></p>
+                        <div class="text-center my-4">
+                            <a href="https://laragon.org/download/" target="_blank" class="download-link pulse">
+                                <i class="bi bi-download"></i>
+                                <span>Télécharger Laragon</span>
+                            </a>
+                        </div>
+                        <p>Choisissez la version <strong>"Laragon - Full"</strong> qui contient tous les outils nécessaires.</p>
+                        <div class="alert-box alert-warning">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <div>
+                                <strong>Important :</strong> Téléchargez la version "Full" et non "Lite" pour avoir tous les composants nécessaires.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">2</span>
+                        Lancer l'installation
+                    </div>
+                    <div class="instruction-text">
+                        <p>Une fois le téléchargement terminé :</p>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Double-cliquez sur le fichier téléchargé (laragon-wamp.exe)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Si Windows vous demande une autorisation, cliquez sur "Oui"</li>
+                            <li><i class="bi bi-check-circle-fill"></i> L'assistant d'installation se lance automatiquement</li>
+                        </ul>
+                        <div class="screenshot">
+                            <i class="bi bi-window"></i>
+                            <p>Fenêtre d'installation de Laragon</p>
+                            <small>(Ici apparaîtra la fenêtre d'installation)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">3</span>
+                        Suivre les étapes d'installation
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Suivez ces étapes simples :</strong></p>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Cliquez sur "Next" (Suivant) pour commencer</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Acceptez les conditions d'utilisation en cochant "I accept"</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Choisissez le dossier d'installation (par défaut : C:\laragon) - <strong>Ne changez rien, c'est parfait !</strong></li>
+                            <li><i class="bi bi-check-circle-fill"></i> Cliquez sur "Install" (Installer)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Attendez que l'installation se termine (environ 2-3 minutes)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Cliquez sur "Finish" (Terminer)</li>
+                        </ul>
+
+                        <div class="alert-box alert-success">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <div>
+                                <strong>Félicitations !</strong> Laragon est maintenant installé sur votre ordinateur. Une icône Laragon devrait apparaître sur votre bureau.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">4</span>
+                        Démarrer Laragon pour la première fois
+                    </div>
+                    <div class="instruction-text">
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Double-cliquez sur l'icône Laragon sur votre bureau</li>
+                            <li><i class="bi bi-check-circle-fill"></i> La fenêtre de Laragon s'ouvre</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Cliquez sur le gros bouton bleu "Démarrer tout" (ou "Start All")</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Attendez quelques secondes que tout démarre (les indicateurs deviennent verts)</li>
+                        </ul>
+
+                        <div class="screenshot">
+                            <i class="bi bi-hdd-fill"></i>
+                            <p>Interface principale de Laragon</p>
+                            <small>(Vous verrez ici l'interface avec le bouton "Démarrer tout")</small>
+                        </div>
+
+                        <div class="alert-box alert-info">
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <div>
+                                <strong>Astuce :</strong> Quand tous les indicateurs sont verts, cela signifie que Laragon fonctionne correctement et que vous êtes prêt à travailler !
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn-nav btn-prev" onclick="previousStep()" disabled>
+                        <i class="bi bi-arrow-left"></i> Précédent
+                    </button>
+                    <button class="btn-nav btn-next" onclick="nextStep()">
+                        Suivant <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Configuration -->
+            <div class="step-content" id="step-2">
+                <div class="content-header">
+                    <h2><i class="bi bi-folder2-open"></i> Étape 2 : Mettre votre dossier PHP PDO dans Laragon</h2>
+                    <p>Placez vos fichiers au bon endroit pour qu'ils fonctionnent</p>
+                </div>
+
+                <div class="alert-box alert-info">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <div>
+                        <strong>Où placer mes fichiers ?</strong><br>
+                        Laragon a un dossier spécial appelé "www" où vous devez placer tous vos projets web. C'est comme un bureau virtuel pour vos sites web !
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">1</span>
+                        Trouver le dossier "www" de Laragon
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Deux méthodes pour y accéder :</strong></p>
+                        
+                        <h5 class="mt-3"><i class="bi bi-1-circle-fill text-primary"></i> Méthode 1 : Depuis Laragon (le plus simple)</h5>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Ouvrez Laragon (double-clic sur l'icône)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Cliquez avec le bouton droit sur "Racine" ou "Root"</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Cliquez sur "Ouvrir" ou "Open"</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Le dossier "www" s'ouvre automatiquement !</li>
+                        </ul>
+
+                        <h5 class="mt-4"><i class="bi bi-2-circle-fill text-primary"></i> Méthode 2 : Manuellement</h5>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Ouvrez l'explorateur de fichiers Windows</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Allez dans : <code class="code-block" style="display: inline; padding: 0.3rem 0.5rem; font-size: 0.9rem;">C:\laragon\www</code></li>
+                        </ul>
+
+                        <div class="screenshot">
+                            <i class="bi bi-folder"></i>
+                            <p>Le dossier www de Laragon</p>
+                            <small>(C'est ici que vous mettrez votre projet)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">2</span>
+                        Créer votre dossier de projet
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Maintenant, créons un dossier pour votre projet :</strong></p>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Dans le dossier "www", faites un clic droit</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Choisissez "Nouveau" → "Dossier"</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Donnez-lui un nom simple, par exemple : <strong>"mon-site"</strong> ou <strong>"projet-php"</strong></li>
+                        </ul>
+
+                        <div class="alert-box alert-warning">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <div>
+                                <strong>Règles importantes pour le nom :</strong>
+                                <ul class="mt-2">
+                                    <li>✅ Utilisez que des lettres minuscules</li>
+                                    <li>✅ Pas d'espaces (utilisez des tirets : mon-site)</li>
+                                    <li>✅ Pas d'accents (é, è, à, etc.)</li>
+                                    <li>❌ Évitez les caractères spéciaux (?, !, @, etc.)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">3</span>
+                        Copier vos fichiers PHP dans le dossier
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Ajoutez vos fichiers PHP dans votre nouveau dossier :</strong></p>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Ouvrez votre dossier de projet (exemple : mon-site)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Copiez tous vos fichiers PHP à l'intérieur</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Assurez-vous qu'il y a au moins un fichier <strong>index.php</strong></li>
+                        </ul>
+
+                        <div class="alert-box alert-info">
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <div>
+                                <strong>Structure typique d'un projet PHP :</strong>
+                                <div class="code-block mt-3">
+mon-site/<br>
+├── index.php      (page d'accueil)<br>
+├── connexion.php  (connexion à la base de données)<br>
+├── style.css      (vos styles)<br>
+└── script.js      (vos scripts)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">4</span>
+                        Vérifier que tout est en place
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Vérification rapide :</strong></p>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Votre dossier est dans : C:\laragon\www\mon-site</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Il contient un fichier index.php</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Il contient votre fichier de connexion à la base de données</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Laragon est démarré (boutons verts)</li>
+                        </ul>
+
+                        <div class="alert-box alert-success">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <div>
+                                <strong>Parfait !</strong> Votre projet est maintenant correctement placé dans Laragon. Passons à la création de la base de données !
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn-nav btn-prev" onclick="previousStep()">
+                        <i class="bi bi-arrow-left"></i> Précédent
+                    </button>
+                    <button class="btn-nav btn-next" onclick="nextStep()">
+                        Suivant <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Base de données -->
+            <div class="step-content" id="step-3">
+                <div class="content-header">
+                    <h2><i class="bi bi-database-fill"></i> Étape 3 : Créer votre base de données</h2>
+                    <p>Créez et gérez votre base de données MySQL avec phpMyAdmin</p>
+                </div>
+
+                <div class="alert-box alert-info">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <div>
+                        <strong>Qu'est-ce qu'une base de données ?</strong><br>
+                        Une base de données est comme un classeur géant qui stocke toutes les informations de votre site web : utilisateurs, articles, produits, etc. phpMyAdmin est l'outil qui vous permet de la gérer facilement.
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">1</span>
+                        Ouvrir phpMyAdmin
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Accéder à phpMyAdmin depuis Laragon :</strong></p>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Assurez-vous que Laragon est démarré (indicateurs verts)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Dans Laragon, cliquez sur "Base de données" ou "Database"</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Une fenêtre de navigateur s'ouvre automatiquement avec phpMyAdmin</li>
+                        </ul>
+
+                        <div class="screenshot">
+                            <i class="bi bi-hdd-network"></i>
+                            <p>Interface de phpMyAdmin</p>
+                            <small>(L'écran d'accueil de phpMyAdmin)</small>
+                        </div>
+
+                        <div class="alert-box alert-info">
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <div>
+                                <strong>Alternative :</strong> Vous pouvez aussi taper dans votre navigateur : 
+                                <code class="code-block mt-2" style="display: inline-block; padding: 0.5rem 1rem;">http://localhost/phpmyadmin</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">2</span>
+                        Créer une nouvelle base de données
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Suivez ces étapes simples :</strong></p>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Dans phpMyAdmin, cliquez sur l'onglet "Bases de données" (ou "Databases") en haut</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Vous voyez un champ "Nom de la base de données" ou "Create database"</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Tapez le nom de votre base de données, par exemple : <strong>ma_base</strong> ou <strong>mon_projet</strong></li>
+                            <li><i class="bi bi-check-circle-fill"></i> Dans le menu déroulant "Interclassement", choisissez : <strong>utf8mb4_general_ci</strong></li>
+                            <li><i class="bi bi-check-circle-fill"></i> Cliquez sur le bouton "Créer" (ou "Create")</li>
+                        </ul>
+
+                        <div class="alert-box alert-warning">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <div>
+                                <strong>Règles pour le nom de la base de données :</strong>
+                                <ul class="mt-2">
+                                    <li>✅ Lettres minuscules uniquement</li>
+                                    <li>✅ Utilisez des underscores (_) au lieu d'espaces</li>
+                                    <li>✅ Exemple : ma_base, projet_site, utilisateurs_db</li>
+                                    <li>❌ Pas d'espaces, pas d'accents, pas de tirets (-)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="screenshot">
+                            <i class="bi bi-plus-circle"></i>
+                            <p>Création d'une nouvelle base de données</p>
+                            <small>(Formulaire de création dans phpMyAdmin)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">3</span>
+                        Créer des tables dans votre base
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Maintenant, ajoutons une table (par exemple, une table "utilisateurs") :</strong></p>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Cliquez sur le nom de votre base de données dans la colonne de gauche</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Vous arrivez sur une page qui dit "Aucune table"</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Dans le champ "Nom", tapez le nom de votre table : <strong>utilisateurs</strong></li>
+                            <li><i class="bi bi-check-circle-fill"></i> Dans "Nombre de colonnes", tapez : <strong>4</strong> (par exemple)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Cliquez sur "Exécuter"</li>
+                        </ul>
+
+                        <p class="mt-4"><strong>Exemple de structure pour une table "utilisateurs" :</strong></p>
+                        <div class="table-responsive">
+                            <table class="table table-bordered bg-white">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th>Nom</th>
+                                        <th>Type</th>
+                                        <th>Longueur/Valeurs</th>
+                                        <th>Index</th>
+                                        <th>A_I (Auto-Increment)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>id</strong></td>
+                                        <td>INT</td>
+                                        <td>11</td>
+                                        <td>PRIMARY</td>
+                                        <td>✓</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>nom</strong></td>
+                                        <td>VARCHAR</td>
+                                        <td>100</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>email</strong></td>
+                                        <td>VARCHAR</td>
+                                        <td>100</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>mot_de_passe</strong></td>
+                                        <td>VARCHAR</td>
+                                        <td>255</td>
+                                        <td>-</td>
+                                        <td>-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="alert-box alert-info">
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <div>
+                                <strong>Astuce :</strong> Après avoir rempli tous les champs, cliquez sur "Enregistrer" en bas de la page pour créer votre table !
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">4</span>
+                        Configurer la connexion dans votre fichier PHP
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Maintenant, créez ou modifiez votre fichier de connexion PHP :</strong></p>
+                        
+                        <p class="mt-3">Créez un fichier <strong>connexion.php</strong> dans votre dossier de projet avec ce code :</p>
+                        <div class="code-block">
+&lt;?php<br>
+// Configuration de la connexion à la base de données<br>
+$host = 'localhost';        // Serveur (ne changez pas)<br>
+$dbname = 'ma_base';        // Nom de votre base de données<br>
+$username = 'root';         // Utilisateur (ne changez pas)<br>
+$password = '';             // Mot de passe (vide par défaut)<br>
+<br>
+try {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// Création de la connexion PDO<br>
+&nbsp;&nbsp;&nbsp;&nbsp;$pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// Configuration des erreurs<br>
+&nbsp;&nbsp;&nbsp;&nbsp;$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;echo "Connexion réussie !";<br>
+} catch(PDOException $e) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;echo "Erreur de connexion : " . $e->getMessage();<br>
+}<br>
+?&gt;
+                        </div>
+
+                        <div class="alert-box alert-warning">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <div>
+                                <strong>Important :</strong> Changez <code>'ma_base'</code> par le nom de VOTRE base de données !
+                            </div>
+                        </div>
+
+                        <div class="alert-box alert-success">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <div>
+                                <strong>Parfait !</strong> Votre base de données est créée et configurée. Il ne reste plus qu'à visualiser votre site !
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn-nav btn-prev" onclick="previousStep()">
+                        <i class="bi bi-arrow-left"></i> Précédent
+                    </button>
+                    <button class="btn-nav btn-next" onclick="nextStep()">
+                        Suivant <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 4: Visualisation -->
+            <div class="step-content" id="step-4">
+                <div class="content-header">
+                    <h2><i class="bi bi-browser-chrome"></i> Étape 4 : Visualiser votre site dans le navigateur</h2>
+                    <p>Découvrez comment accéder à votre site web depuis votre navigateur</p>
+                </div>
+
+                <div class="alert-box alert-success">
+                    <i class="bi bi-trophy-fill"></i>
+                    <div>
+                        <strong>Félicitations !</strong> Vous êtes presque au bout ! Il ne vous reste plus qu'à voir votre site fonctionner dans le navigateur.
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">1</span>
+                        Vérifier que Laragon est démarré
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Avant de continuer, assurez-vous que :</strong></p>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Laragon est ouvert</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Le bouton "Démarrer tout" a été cliqué</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Les indicateurs Apache et MySQL sont VERTS</li>
+                        </ul>
+
+                        <div class="alert-box alert-danger">
+                            <i class="bi bi-x-circle-fill"></i>
+                            <div>
+                                <strong>Attention :</strong> Si les indicateurs ne sont pas verts, cliquez sur "Démarrer tout" et attendez quelques secondes. Sans ça, votre site ne fonctionnera pas !
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">2</span>
+                        Accéder à votre site
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Deux méthodes pour ouvrir votre site :</strong></p>
+                        
+                        <h5 class="mt-3"><i class="bi bi-1-circle-fill text-primary"></i> Méthode 1 : Depuis Laragon (recommandé)</h5>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Dans Laragon, faites un clic droit sur votre projet</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Cliquez sur "www" ou "Open in browser"</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Votre site s'ouvre automatiquement dans votre navigateur !</li>
+                        </ul>
+
+                        <h5 class="mt-4"><i class="bi bi-2-circle-fill text-primary"></i> Méthode 2 : Taper l'URL manuellement</h5>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Ouvrez votre navigateur préféré (Chrome, Firefox, Edge...)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Dans la barre d'adresse, tapez :</li>
+                        </ul>
+                        <div class="code-block text-center">
+http://localhost/nom-de-votre-dossier
+                        </div>
+                        <p class="mt-3"><strong>Exemple :</strong> Si votre dossier s'appelle "mon-site", tapez :</p>
+                        <div class="code-block text-center">
+http://localhost/mon-site
+                        </div>
+
+                        <div class="screenshot">
+                            <i class="bi bi-globe"></i>
+                            <p>Votre site dans le navigateur</p>
+                            <small>(Votre page index.php s'affiche ici)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">3</span>
+                        Comprendre les URLs de développement
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Voici les URLs importantes à connaître :</strong></p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered bg-white">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th style="width: 40%">URL</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>http://localhost</code></td>
+                                        <td>Page d'accueil de Laragon (liste de vos projets)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>http://localhost/mon-site</code></td>
+                                        <td>Votre site (remplacez "mon-site" par votre dossier)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>http://localhost/phpmyadmin</code></td>
+                                        <td>Accès à phpMyAdmin (gestion de base de données)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>http://localhost/mon-site/page.php</code></td>
+                                        <td>Une page spécifique de votre site</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="alert-box alert-info">
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <div>
+                                <strong>Astuce :</strong> Mettez ces URLs en favoris dans votre navigateur pour y accéder rapidement !
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">4</span>
+                        Tester la connexion à la base de données
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Vérifiez que votre connexion PDO fonctionne :</strong></p>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Ouvrez votre fichier connexion.php dans le navigateur :<br>
+                                <code class="code-block mt-2" style="display: inline-block; padding: 0.5rem 1rem;">http://localhost/mon-site/connexion.php</code>
+                            </li>
+                            <li><i class="bi bi-check-circle-fill"></i> Si vous voyez "Connexion réussie !" → <strong>Parfait ! ✅</strong></li>
+                            <li><i class="bi bi-check-circle-fill"></i> Si vous voyez une erreur → Vérifiez le nom de votre base de données dans le fichier</li>
+                        </ul>
+
+                        <div class="alert-box alert-warning">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <div>
+                                <strong>Erreurs courantes :</strong>
+                                <ul class="mt-2">
+                                    <li><strong>SQLSTATE[HY000] [1049]</strong> → Le nom de la base de données est incorrect</li>
+                                    <li><strong>SQLSTATE[HY000] [2002]</strong> → MySQL n'est pas démarré dans Laragon</li>
+                                    <li><strong>Page blanche</strong> → Vérifiez qu'il n'y a pas d'erreur de syntaxe dans votre PHP</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-title">
+                        <span class="instruction-number">5</span>
+                        Modifications et rechargement
+                    </div>
+                    <div class="instruction-text">
+                        <p><strong>Comment voir vos modifications :</strong></p>
+                        <ul class="checklist">
+                            <li><i class="bi bi-check-circle-fill"></i> Modifiez votre fichier PHP avec votre éditeur de code</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Enregistrez le fichier (Ctrl + S)</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Dans le navigateur, appuyez sur F5 ou Ctrl + R pour actualiser</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Vos modifications apparaissent immédiatement !</li>
+                        </ul>
+
+                        <div class="alert-box alert-info">
+                            <i class="bi bi-lightbulb-fill"></i>
+                            <div>
+                                <strong>Raccourci utile :</strong> Utilisez Ctrl + Shift + R pour un rechargement complet (sans cache) !
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-box alert-success">
+                    <i class="bi bi-trophy-fill"></i>
+                    <div>
+                        <h4 class="mb-3"><strong>🎉 Félicitations ! Vous avez terminé !</strong></h4>
+                        <p><strong>Vous savez maintenant :</strong></p>
+                        <ul class="mt-2">
+                            <li>✅ Installer Laragon sur votre PC</li>
+                            <li>✅ Placer vos projets PHP au bon endroit</li>
+                            <li>✅ Créer et gérer des bases de données MySQL</li>
+                            <li>✅ Visualiser vos sites dans le navigateur</li>
+                            <li>✅ Utiliser PHP avec PDO pour la connexion à la base</li>
+                        </ul>
+                        <p class="mt-3"><strong>Vous êtes prêt à développer vos propres applications web ! 🚀</strong></p>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn-nav btn-prev" onclick="previousStep()">
+                        <i class="bi bi-arrow-left"></i> Précédent
+                    </button>
+                    <button class="btn-nav btn-next" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                        Retour au début <i class="bi bi-arrow-up"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p><i class="bi bi-mortarboard-fill"></i> <strong>MODE 83 - Centre de Formation</strong></p>
+            <p>Tutoriel Laragon pour Débutants | Année 2024-2025</p>
+            <p>Pour toute question, n'hésitez pas à contacter votre formateur</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.0 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Current step tracker
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        // Initialize particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = (currentStep / totalSteps) * 100;
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `Étape ${currentStep}/${totalSteps}`;
+        }
+
+        // Show specific step
+        function showStep(stepNumber) {
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Show selected step
+            document.getElementById('step-' + stepNumber).classList.add('active');
+
+            // Update step buttons
+            document.querySelectorAll('.step-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            document.querySelector(`[data-step="${stepNumber}"]`).classList.add('active');
+
+            // Update current step
+            currentStep = stepNumber;
+            updateProgress();
+
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Next step
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                showStep(currentStep + 1);
+            }
+        }
+
+        // Previous step
+        function previousStep() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        }
+
+        // Step button click handlers
+        document.querySelectorAll('.step-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const step = parseInt(this.getAttribute('data-step'));
+                showStep(step);
+            });
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            updateProgress();
+            showStep(1);
+
+            // Add smooth scroll behavior to all internal links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' && currentStep < totalSteps) {
+                nextStep();
+            } else if (e.key === 'ArrowLeft' && currentStep > 1) {
+                previousStep();
+            }
+        });
+
+        // Add hover effect to instruction cards
+        document.querySelectorAll('.instruction-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(10px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+</html>
